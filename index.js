@@ -216,8 +216,9 @@ function buildPackageSelect() {
   );
 }
 
-// Select menu: เลือกหัวข้อ (เฉพาะแพ็กเกจคำถาม) — เลือกได้สูงสุดตามจำนวนคำถามที่เลือก
+// Select menu: เลือกหัวข้อ (เฉพาะแพ็กเกจคำถาม) — เลือกได้สูงสุดตามจำนวนคำถาม แต่ไม่เกินจำนวนหัวข้อที่มี
 function buildTopicSelect(pkg) {
+  const max = Math.min(pkg?.questionCount ?? 1, topics.length);
   const options = topics.map((t) =>
     new StringSelectMenuOptionBuilder()
       .setLabel(`${t.emoji} ${t.name}`)
@@ -228,10 +229,10 @@ function buildTopicSelect(pkg) {
     new StringSelectMenuBuilder()
       .setCustomId('select_topic')
       .setPlaceholder(
-        `เลือกหัวข้อได้สูงสุด ${pkg?.questionCount ?? 1} หัวข้อ (${pkg?.questionCount ?? 1} ชิ้นต่อแพ็กเกจ)...`
+        `เลือกหัวข้อได้สูงสุด ${max} หัวข้อ (${max} ชิ้นต่อแพ็กเกจ)...`
       )
       .setMinValues(1)
-      .setMaxValues(pkg?.questionCount ?? 1)
+      .setMaxValues(max)
       .addOptions(options)
   );
 }
